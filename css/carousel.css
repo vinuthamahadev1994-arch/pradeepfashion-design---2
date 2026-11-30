@@ -460,16 +460,58 @@
   overflow: hidden;
 }
 
+.coverflow-stage-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coverflow-side-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 16;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #C5A478;
+  background: linear-gradient(135deg, #7E57C2 0%, #5E3B96 100%);
+  color: #FFFDF9;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(36, 25, 52, 0.28), 0 0 0 4px rgba(255, 253, 249, 0.85);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coverflow-side-prev {
+  left: clamp(4px, 1.5vw, 20px);
+}
+
+.coverflow-side-next {
+  right: clamp(4px, 1.5vw, 20px);
+}
+
+.coverflow-side-btn:hover {
+  background: linear-gradient(135deg, #5E3B96 0%, #3E2568 100%);
+  border-color: #EFE6D5;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 18px 36px rgba(94, 59, 150, 0.42), 0 0 0 5px rgba(234, 226, 243, 0.9);
+}
+
 .coverflow-3d-stage {
   position: relative;
   width: 100%;
-  height: clamp(410px, 46vw, 500px);
+  height: clamp(415px, 46vw, 500px);
   display: flex;
   align-items: center;
   justify-content: center;
   perspective: 1400px;
   transform-style: preserve-3d;
-  margin-block: 10px 18px;
+  margin-block: 10px 16px;
   user-select: none;
 }
 
@@ -530,12 +572,50 @@
   z-index: 1;
 }
 
+.coverflow-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.5vw, 24px);
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.coverflow-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #C5A478;
+  background: linear-gradient(135deg, #FFFDF9 0%, #EFE6D5 100%);
+  color: #5E3B96;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(36, 25, 52, 0.16);
+  transition: all 0.28s ease;
+}
+
+.coverflow-pill-btn:hover {
+  background: linear-gradient(135deg, #7E57C2 0%, #5E3B96 100%);
+  color: #FFFFFF;
+  border-color: #7E57C2;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(110, 75, 158, 0.35);
+}
+
 .coverflow-dots {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
-  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.85);
+  border: 1px solid rgba(197, 164, 120, 0.45);
 }
 
 .coverflow-dot {
@@ -682,13 +762,13 @@
 
 .vp-vertical-viewport {
   position: relative;
-  max-height: 430px;
+  max-height: 470px;
   overflow-y: auto;
   overflow-x: hidden;
-  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: #C5A478 rgba(239, 230, 213, 0.4);
-  padding: 16px 6px 10px;
+  padding: 8px 8px 14px;
 }
 
 .vp-vertical-viewport::-webkit-scrollbar {
@@ -704,11 +784,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 14px;
-  padding-top: 24px !important;
-}
-
-.vp-vertical-viewport .silhouette-card {
-  scroll-snap-align: start;
+  padding-top: 4px !important;
 }
 
 .vp-vertical-viewport .silhouette-card.vp-active {
@@ -716,35 +792,194 @@
   box-shadow: 0 18px 36px -10px rgba(110, 75, 158, 0.35), 0 0 0 2px #7E57C2 !important;
 }
 
+/* ---------- 4. Tablet & Mobile Responsive Layouts (<= 960px & <= 640px) ---------- */
 @media (max-width: 960px) {
-  .hero-split-grid,
+  .hero-desktop {
+    min-height: auto;
+    padding-block: 16px 26px;
+  }
+  .hero-split-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .hero-asymmetric-stage {
+    order: -1;
+    padding-left: clamp(10px, 3vw, 24px);
+    padding-bottom: 20px;
+    margin-top: 6px;
+  }
+  .hero-main-frame {
+    aspect-ratio: 16 / 10.5;
+    border-radius: 88px 20px 20px 20px;
+    border-width: 2.5px;
+  }
+  .hero-secondary-card {
+    width: clamp(118px, 28vw, 156px);
+    left: 0;
+    bottom: 0;
+    padding: 6px 6px 9px;
+    border-radius: 58px 58px 14px 14px;
+  }
+  .hero-secondary-card img {
+    border-radius: 52px 52px 10px 10px;
+  }
+  .hero-secondary-caption strong {
+    font-size: 12.5px;
+  }
+  .hero-secondary-caption span {
+    font-size: 8.5px;
+  }
+  .hero-floating-badge {
+    top: -10px;
+    right: 12px;
+    padding: 7px 12px;
+    gap: 8px;
+  }
+  .hero-floating-badge i {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+  .hero-floating-badge div strong {
+    font-size: 11px;
+  }
+  .hero-floating-badge div span {
+    font-size: 8.5px;
+  }
+  .hero-editorial-copy {
+    padding: 18px 16px;
+    border-radius: 22px;
+  }
+  .hero-editorial-copy h1 {
+    font-size: clamp(30px, 6.8vw, 44px);
+    margin: 12px 0 10px;
+  }
+  .hero-editorial-copy p.lead {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .hero-chapters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding-top: 12px;
+  }
+  .hero-chapter-btn {
+    padding: 7px 8px;
+  }
+  .hero-chapter-btn b {
+    font-size: 8.5px;
+  }
+  .hero-chapter-btn span {
+    font-size: 12px;
+  }
+
+  /* Vertical Portrait Layout on Tablet & Mobile: Smooth Page Scroll */
   .vertical-portrait-layout {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
   .vp-featured-stage {
-    min-height: 360px;
+    min-height: 390px;
+    aspect-ratio: 4 / 4.4;
+    border-radius: 90px 22px 22px 22px;
+  }
+  .vp-featured-overlay {
+    margin: 12px;
+    padding: 13px 15px;
+    border-radius: 16px;
+  }
+  .vp-featured-overlay h3 {
+    font-size: 22px;
+  }
+  .vp-featured-overlay p {
+    font-size: 12.5px;
+    margin-bottom: 10px;
   }
   .vp-vertical-viewport {
-    max-height: 380px;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 4px 0 !important;
   }
   .vp-vertical-viewport .silhouette-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+    padding-top: 4px !important;
   }
+
+  /* 3D Coverflow Stage on Tablet & Mobile */
   .coverflow-3d-stage {
-    height: 390px;
+    height: 410px;
   }
   .coverflow-3d-stage .product-card {
-    width: clamp(205px, 46vw, 250px);
+    width: clamp(195px, 48vw, 240px);
   }
   .coverflow-3d-stage .product-card[data-cf-offset="-1"] {
-    transform: translate3d(-56%, 6px, -45px) rotateY(28deg) scale(0.84) !important;
+    transform: translate3d(-52%, 6px, -45px) rotateY(28deg) scale(0.84) !important;
   }
   .coverflow-3d-stage .product-card[data-cf-offset="1"] {
-    transform: translate3d(56%, 6px, -45px) rotateY(-28deg) scale(0.84) !important;
+    transform: translate3d(52%, 6px, -45px) rotateY(-28deg) scale(0.84) !important;
   }
   .coverflow-3d-stage .product-card[data-cf-offset="-2"],
   .coverflow-3d-stage .product-card[data-cf-offset="2"] {
     opacity: 0;
     pointer-events: none;
+  }
+  .coverflow-side-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-asymmetric-stage {
+    padding-left: 8px;
+    padding-bottom: 18px;
+  }
+  .hero-main-frame {
+    aspect-ratio: 4 / 3;
+    border-radius: 72px 18px 18px 18px;
+  }
+  .hero-secondary-card {
+    width: 116px;
+    padding: 5px 5px 8px;
+    border-radius: 48px 48px 12px 12px;
+  }
+  .hero-secondary-card img {
+    border-radius: 44px 44px 9px 9px;
+  }
+  .hero-secondary-caption strong {
+    font-size: 11.5px;
+  }
+  .hero-secondary-caption span {
+    font-size: 8px;
+  }
+  .hero-main-frame .carousel-control-prev,
+  .hero-main-frame .carousel-control-next {
+    width: 34px;
+    height: 34px;
+    bottom: 10px;
+  }
+  .hero-main-frame .carousel-control-prev {
+    right: 52px;
+  }
+  .hero-main-frame .carousel-control-next {
+    right: 10px;
+  }
+  .coverflow-3d-stage {
+    height: 395px;
+  }
+  .coverflow-3d-stage .product-card {
+    width: clamp(182px, 52vw, 215px);
+  }
+  .coverflow-3d-stage .product-card[data-cf-offset="-1"] {
+    transform: translate3d(-44%, 6px, -50px) rotateY(25deg) scale(0.82) !important;
+  }
+  .coverflow-3d-stage .product-card[data-cf-offset="1"] {
+    transform: translate3d(44%, 6px, -50px) rotateY(-25deg) scale(0.82) !important;
+  }
+  .coverflow-pill-btn {
+    padding: 8px 14px;
+    font-size: 11px;
   }
 }

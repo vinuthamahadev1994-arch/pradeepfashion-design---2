@@ -3654,7 +3654,7 @@ body {
 .page-head.page-head--hero h1 {
   color: #241934;
   text-shadow: none;
-  max-width: 14ch;
+  max-width: 48%;
 }
 
 .page-head.page-head--hero h1 em {
@@ -3667,8 +3667,8 @@ body {
   color: #4A3D5C;
   text-shadow: none;
   font-weight: 400;
-  max-width: 46ch;
-  background: rgba(255, 253, 249, 0.72);
+  max-width: 48%;
+  background: rgba(255, 253, 249, 0.78);
   backdrop-filter: blur(8px);
   padding: 6px 12px;
   border-radius: 10px;
@@ -3687,6 +3687,10 @@ body {
     right: 10px;
     left: 10px;
     border-radius: 56px 16px 16px 16px;
+  }
+  .page-head.page-head--hero h1,
+  .page-head.page-head--hero p {
+    max-width: 100%;
   }
 }
 
@@ -3750,18 +3754,18 @@ body {
 
 /* 4. Redesigned Cards in "Colorful Collections" (Royal Arch & Champagne-Lavender Medallion Card) */
 .silhouette-grid {
-  padding-top: 14px;
+  padding-top: 6px;
 }
 
 .silhouette-card {
   background: linear-gradient(180deg, #FFFDF9 0%, #FAF7F2 100%) !important;
   border-radius: 96px 96px 20px 20px !important;
-  padding: 10px 10px 14px !important;
+  padding: 12px 10px 14px !important;
   border: 1.5px solid rgba(197, 164, 120, 0.55) !important;
   box-shadow: 0 12px 30px -10px rgba(36, 25, 52, 0.14), inset 0 0 0 3px rgba(234, 226, 243, 0.55) !important;
   text-align: center;
   overflow: visible !important;
-  margin-top: 10px;
+  margin-top: 0 !important;
 }
 
 .silhouette-card:hover {
@@ -3770,7 +3774,7 @@ body {
 }
 
 .silhouette-media {
-  border-radius: 86px 86px 14px 14px !important;
+  border-radius: 82px 82px 14px 14px !important;
   background: #EFE6D5 !important;
   border-bottom: 2px solid #C5A478;
 }
@@ -3784,7 +3788,7 @@ body {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  margin: -22px auto 8px !important;
+  margin: 0 auto 8px !important;
   padding: 4px 12px !important;
   white-space: nowrap;
   background: linear-gradient(135deg, #7E57C2 0%, #5E3B96 100%) !important;
@@ -4216,10 +4220,15 @@ body {
 @media (max-width: 720px) {
   .silhouette-card {
     border-radius: 64px 64px 14px 14px !important;
-    padding: 7px 7px 10px !important;
+    padding: 10px 7px 10px !important;
   }
   .silhouette-media {
-    border-radius: 56px 56px 10px 10px !important;
+    border-radius: 52px 52px 10px 10px !important;
+  }
+  .silhouette-pill {
+    font-size: 9.5px !important;
+    padding: 3px 10px !important;
+    margin: 0 auto 6px !important;
   }
   .product-info p::after {
     display: none;
@@ -4228,7 +4237,20 @@ body {
     min-height: 200px;
   }
   .page-head.page-head--hero .container {
-    padding-block: 32px 28px;
+    padding-block: 24px 20px;
+  }
+  .about-photo.about-photo--arch {
+    max-width: calc(100% - 18px);
+    margin-inline: auto;
+  }
+  .about-photo.about-photo--arch::before {
+    inset: 8px -8px -8px 8px;
+  }
+  .about-photo .badge {
+    left: 6px;
+    bottom: 12px;
+    width: 82px;
+    height: 82px;
   }
 }
 

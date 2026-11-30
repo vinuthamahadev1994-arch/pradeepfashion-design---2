@@ -86,8 +86,13 @@
       if (stageLink) stageLink.setAttribute("href", card.getAttribute("href") || "collections.html");
 
       if (scrollIntoView) {
-        var topOffset = card.offsetTop - 16;
-        viewport.scrollTo({ top: topOffset, behavior: "smooth" });
+        var canScrollViewport = viewport.scrollHeight > viewport.clientHeight + 8;
+        if (canScrollViewport) {
+          var vpRect = viewport.getBoundingClientRect();
+          var cardRect = card.getBoundingClientRect();
+          var targetScrollTop = viewport.scrollTop + (cardRect.top - vpRect.top) - 10;
+          viewport.scrollTo({ top: Math.max(0, targetScrollTop), behavior: "smooth" });
+        }
       }
     }
 
@@ -119,8 +124,8 @@
     if (!cards.length) return;
 
     var wrap = stage.closest("[data-carousel]") || stage.parentElement;
-    var prevBtn = wrap ? wrap.querySelector("[data-prev]") : null;
-    var nextBtn = wrap ? wrap.querySelector("[data-next]") : null;
+    var prevBtns = wrap ? wrap.querySelectorAll("[data-prev]") : [];
+    var nextBtns = wrap ? wrap.querySelectorAll("[data-next]") : [];
     var dotsWrap = wrap ? wrap.querySelector("[data-coverflow-dots]") : null;
     var current = Math.min(2, Math.floor(cards.length / 2));
     var total = cards.length;
@@ -181,18 +186,18 @@
       });
     });
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function (e) {
+    prevBtns.forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
         e.stopPropagation();
         goTo(current - 1);
       });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function (e) {
+    });
+    nextBtns.forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
         e.stopPropagation();
         goTo(current + 1);
       });
-    }
+    });
 
     // Touch swipe support on mobile & tablet
     var startX = 0;

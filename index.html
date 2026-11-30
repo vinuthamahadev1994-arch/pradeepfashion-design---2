@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/bootstrap.css">
 <link rel="stylesheet" href="css/fontawesome.css">
-<link rel="stylesheet" href="css/carousel.css?v=17">
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/carousel.css?v=18">
+<link rel="stylesheet" href="css/style.css?v=18">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -62,8 +62,8 @@
 </aside>
 <main id="main">
 
-<!-- Asymmetric Split-Screen Editorial Hero (Desktop & Tablet) -->
-<section class="hero-desktop d-none d-md-flex" aria-label="Pradeep Fashion Editorial Showcase">
+<!-- Asymmetric Split-Screen Editorial Hero (Desktop, Tablet & Mobile) -->
+<section class="hero-desktop" aria-label="Pradeep Fashion Editorial Showcase">
   <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
   <div class="container">
     <div class="hero-split-grid">
@@ -131,67 +131,6 @@
         </a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Separate Mobile Responsive Hero Carousel -->
-<section class="hero-mobile d-block d-md-none" aria-label="Pradeep Fashion Mobile Showcase">
-  <div id="heroCarouselMobile" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
-    <div class="carousel-indicators">
-      <button type="button" data-bs-target="#heroCarouselMobile" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-      <button type="button" data-bs-target="#heroCarouselMobile" data-bs-slide-to="1" aria-label="Slide 2"></button>
-      <button type="button" data-bs-target="#heroCarouselMobile" data-bs-slide-to="2" aria-label="Slide 3"></button>
-    </div>
-    <div class="carousel-inner">
-      <div class="carousel-item active">
-        <div class="hero-mobile-media">
-          <img src="assets/img/banners/hero-yellow-1.jpg" alt="Pradeep Fashion Saffron Festive Silk">
-        </div>
-        <div class="hero-mobile-copy">
-          <span class="eyebrow">Golden Heritage · Since 1996</span>
-          <h2>Sunlit <em>Festive Salwars</em></h2>
-          <p>Artisanal zari-woven salwar suits, Banarasi dupattas &amp; designer kurtis from Chickpet, Bengaluru.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary btn-sm" href="collections.html">Explore Now <i class="fa-solid fa-arrow-right ms-1"></i></a>
-            <a class="btn btn-ghost btn-sm" href="gallery.html">Lookbook</a>
-          </div>
-        </div>
-      </div>
-      <div class="carousel-item">
-        <div class="hero-mobile-media">
-          <img src="assets/img/banners/hero-yellow-2.jpg" alt="Pradeep Fashion Marigold Chikankari and Anarkali">
-        </div>
-        <div class="hero-mobile-copy">
-          <span class="eyebrow">Global Wholesale &amp; Export</span>
-          <h2>Handcrafted <em>Chikankari &amp; Silk</em></h2>
-          <p>Direct boutique ethnic ensembles, organza suits &amp; dress materials shipped across 50+ countries.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary btn-sm" href="collections.html?cat=Salwar%20Suits">Salwar Suits</a>
-            <a class="btn btn-ghost btn-sm" href="contact.html">Enquire</a>
-          </div>
-        </div>
-      </div>
-      <div class="carousel-item">
-        <div class="hero-mobile-media">
-          <img src="assets/img/banners/hero-yellow-3.jpg" alt="Pradeep Fashion Amber Bridal Couture">
-        </div>
-        <div class="hero-mobile-copy">
-          <span class="eyebrow">Celebration Couture</span>
-          <h2>Radiant <em>Bridal &amp; Anarkali Edit</em></h2>
-          <p>Opulent mirror-work, brocade &amp; handloom silhouettes crafted for grand festive occasions.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary btn-sm" href="collections.html?cat=Festive%20%26%20Silk">Festive Silk</a>
-            <a class="btn btn-ghost btn-sm" href="about.html">Our Story</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarouselMobile" data-bs-slide="prev" aria-label="Previous slide">
-      <i class="fa-solid fa-chevron-left"></i>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#heroCarouselMobile" data-bs-slide="next" aria-label="Next slide">
-      <i class="fa-solid fa-chevron-right"></i>
-    </button>
   </div>
 </section>
 
@@ -822,13 +761,6 @@
   <div class="product-info"><h3>Dusty Mauve Regal Bloom Suit</h3><p>Pradeep Fashion</p></div>
 </a>
 
-
-
-
-
-
-
-
 <a class="product-card" href="https://wa.me/919449249460?text=Hi%20Pradeep%20Fashion%21%20I%27m%20interested%20in%20Dress%20Material%206." target="_blank" rel="noopener" data-name="Dress Material 6" data-cat="Dress Materials" data-order="20" aria-label="Enquire about Dress Material 6 on WhatsApp">
   <div class="product-media">
     <img src="assets/img/dressmaterial/image29.jpeg" alt="Dress Material 6" loading="lazy" width="640" height="853">
@@ -902,12 +834,12 @@
         <span class="eyebrow"><i class="fa-solid fa-crown"></i> Hand-picked 3D Coverflow</span>
         <h2 class="section-title">Signature <em>picks</em></h2>
       </div>
-      <div class="carousel-btns">
-        <button class="round-btn" type="button" data-prev aria-label="Previous outfit"><i class="fa-solid fa-chevron-left"></i></button>
-        <button class="round-btn" type="button" data-next aria-label="Next outfit"><i class="fa-solid fa-chevron-right"></i></button>
-      </div>
     </div>
-    <div class="coverflow-3d-stage reveal" data-coverflow-stage>
+    <div class="coverflow-stage-wrap reveal">
+      <button class="coverflow-side-btn coverflow-side-prev" type="button" data-prev aria-label="Previous outfit">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div class="coverflow-3d-stage" data-coverflow-stage>
 <a class="product-card" href="https://wa.me/919449249460?text=Hi%20Pradeep%20Fashion%21%20%F0%9F%91%8B%20I%27m%20interested%20in%20the%20%2AWomen%20Anarkali%20Suit%2A.%20Could%20you%20please%20share%20more%20details%2C%20pricing%2C%20and%20availability%3F" target="_blank" rel="noopener" data-name="Women Anarkali Suit" data-cat="Anarkali Suits" data-order="0" aria-label="Enquire about Women Anarkali Suit on WhatsApp">
   <div class="product-media">
     <img src="assets/img/products/anarkali-suit.jpg" alt="Women Anarkali Suit" loading="lazy" width="640" height="853">
@@ -964,8 +896,20 @@
   </div>
   <div class="product-info"><h3>Banarasi Silk</h3><p>Pradeep Fashion</p></div>
 </a>
+      </div>
+      <button class="coverflow-side-btn coverflow-side-next" type="button" data-next aria-label="Next outfit">
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
     </div>
-    <div class="coverflow-dots" data-coverflow-dots aria-label="Coverflow pagination"></div>
+    <div class="coverflow-controls-bar reveal">
+      <button class="coverflow-pill-btn" type="button" data-prev aria-label="Previous Signature Look">
+        <i class="fa-solid fa-arrow-left"></i> <span>Prev Look</span>
+      </button>
+      <div class="coverflow-dots" data-coverflow-dots aria-label="Coverflow pagination"></div>
+      <button class="coverflow-pill-btn" type="button" data-next aria-label="Next Signature Look">
+        <span>Next Look</span> <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -1141,7 +1085,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
-<script src="js/main.js?v=17" defer></script>
-<script src="js/animations.js?v=17" defer></script>
+<script src="js/main.js?v=18" defer></script>
+<script src="js/animations.js?v=18" defer></script>
 </body>
 </html>
