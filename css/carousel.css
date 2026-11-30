@@ -576,14 +576,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 2.5vw, 24px);
+  gap: clamp(8px, 2vw, 24px);
   margin-top: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  width: 100%;
 }
 
 .coverflow-pill-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 9px 20px;
   border-radius: 999px;
@@ -594,6 +596,8 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   box-shadow: 0 8px 20px -6px rgba(36, 25, 52, 0.16);
   transition: all 0.28s ease;
@@ -931,6 +935,18 @@
   }
 }
 
+@media (max-width: 767px) {
+  .hero-editorial-copy {
+    display: none !important;
+  }
+  .hero-desktop {
+    padding-block: 14px 18px;
+  }
+  .hero-split-grid {
+    gap: 0;
+  }
+}
+
 @media (max-width: 560px) {
   .hero-asymmetric-stage {
     padding-left: 8px;
@@ -978,8 +994,27 @@
   .coverflow-3d-stage .product-card[data-cf-offset="1"] {
     transform: translate3d(44%, 6px, -50px) rotateY(-25deg) scale(0.82) !important;
   }
+  .coverflow-controls-bar {
+    flex-wrap: nowrap !important;
+    gap: 6px;
+    justify-content: space-between;
+  }
   .coverflow-pill-btn {
-    padding: 8px 14px;
-    font-size: 11px;
+    padding: 7px 11px;
+    font-size: 10px;
+    gap: 5px;
+    letter-spacing: 0.05em;
+  }
+  .coverflow-dots {
+    padding: 6px 9px;
+    gap: 5px;
+    flex-shrink: 1;
+  }
+  .coverflow-dot {
+    width: 7px;
+    height: 7px;
+  }
+  .coverflow-dot.active {
+    width: 18px;
   }
 }
