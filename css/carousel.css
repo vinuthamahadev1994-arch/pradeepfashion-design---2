@@ -1,0 +1,750 @@
+/* ==========================================================================
+   PRADEEP FASHION — Luxury Editorial Hero & 3D Carousels Stylesheet
+   Palette: Warm Ivory (#FAF7F2) · Soft Lavender (#EAE2F3 / #7E57C2) · Champagne Beige (#EFE6D5 / #C5A478)
+   1. Asymmetric Split-Screen Editorial Hero (Desktop & Mobile)
+   2. 3D Coverflow Image Carousel (Center-Focused + Tilted Side Cards)
+   3. Vertical Portrait Carousel for Outfit Collections
+   ========================================================================== */
+
+/* ---------- 1. Asymmetric Split-Screen Hero Section (Desktop) ---------- */
+.hero-desktop {
+  position: relative;
+  isolation: isolate;
+  color: #241934;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 22%, rgba(216, 201, 236, 0.55) 0%, transparent 46%),
+    radial-gradient(circle at 86% 78%, rgba(239, 230, 213, 0.75) 0%, transparent 52%),
+    linear-gradient(135deg, #FAF7F2 0%, #F3EDF8 48%, #EFE6D5 100%);
+  min-height: clamp(600px, calc(100svh - 100px), 860px);
+  display: flex;
+  align-items: center;
+  padding-block: 28px 36px;
+  border-bottom: 1.5px solid rgba(197, 164, 120, 0.38);
+}
+
+.hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.hero-split-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+  gap: clamp(24px, 3.2vw, 48px);
+  align-items: center;
+  width: 100%;
+}
+
+/* Left Column: Asymmetric Editorial Typography & Slide Switcher */
+.hero-editorial-copy {
+  position: relative;
+  padding: clamp(18px, 2.4vw, 34px);
+  background: rgba(255, 253, 249, 0.76);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1.5px solid rgba(197, 164, 120, 0.42);
+  border-radius: 28px 28px 28px 8px;
+  box-shadow: 0 24px 60px -18px rgba(36, 25, 52, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.hero-editorial-copy .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #EAE2F3 0%, #EFE6D5 100%);
+  border: 1px solid rgba(126, 87, 194, 0.3);
+  color: #5E3B96 !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: none !important;
+}
+
+.hero-editorial-copy .eyebrow::before {
+  display: none !important;
+}
+
+.hero-editorial-copy h1 {
+  font-family: var(--font-head);
+  color: #241934 !important;
+  text-shadow: none !important;
+  font-size: clamp(38px, 4.6vw, 66px);
+  font-weight: 600;
+  line-height: 1.06;
+  margin: 16px 0 14px;
+  letter-spacing: -0.015em;
+}
+
+.hero-editorial-copy h1 em {
+  font-style: italic;
+  background: linear-gradient(135deg, #6E4B9E 0%, #A88655 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #6E4B9E !important;
+  text-shadow: none !important;
+}
+
+.hero-editorial-copy p.lead {
+  color: #4A3D5C !important;
+  text-shadow: none !important;
+  font-size: clamp(15px, 1.15vw, 17.5px);
+  line-height: 1.65;
+  font-weight: 400;
+  margin-bottom: 22px;
+  max-width: 46ch;
+}
+
+.hero-editorial-copy .hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.hero-editorial-copy .btn-ghost {
+  border: 1.5px solid #C5A478 !important;
+  color: #241934 !important;
+  background: rgba(239, 230, 213, 0.55) !important;
+  text-shadow: none !important;
+}
+
+.hero-editorial-copy .btn-ghost:hover {
+  background: #6E4B9E !important;
+  color: #FFFFFF !important;
+  border-color: #6E4B9E !important;
+}
+
+/* Interactive Hero Slide Chapter Pills */
+.hero-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(197, 164, 120, 0.35);
+}
+
+.hero-chapter-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(197, 164, 120, 0.32);
+  background: rgba(250, 247, 242, 0.7);
+  color: #4A3D5C;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.hero-chapter-btn b {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8E6BBF;
+}
+
+.hero-chapter-btn span {
+  font-family: var(--font-head);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #241934;
+  line-height: 1.15;
+}
+
+.hero-chapter-btn.active,
+.hero-chapter-btn:hover {
+  background: linear-gradient(135deg, #EAE2F3 0%, #EFE6D5 100%);
+  border-color: #7E57C2;
+  box-shadow: 0 6px 16px -4px rgba(110, 75, 158, 0.22);
+  transform: translateY(-2px);
+}
+
+/* Right Column: Asymmetric Dual-Frame Editorial Stage */
+.hero-asymmetric-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  padding-left: clamp(16px, 3vw, 42px);
+  padding-bottom: 24px;
+}
+
+.hero-main-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  border-radius: 140px 28px 28px 28px;
+  overflow: hidden;
+  background: #EFE6D5;
+  border: 3px solid #C5A478;
+  box-shadow: 0 28px 64px -16px rgba(36, 25, 52, 0.26), 0 0 0 8px rgba(255, 253, 249, 0.65);
+}
+
+.hero-main-frame .carousel,
+.hero-main-frame .carousel-inner,
+.hero-main-frame .carousel-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-main-frame .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-main-frame .carousel-item.active img {
+  transform: scale(1.05);
+}
+
+/* Secondary Overlapping Portrait Frame (Bottom-Left Asymmetric Inset) */
+.hero-secondary-card {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 6;
+  width: clamp(150px, 15vw, 205px);
+  background: #FFFDF9;
+  padding: 8px 8px 12px;
+  border-radius: 75px 75px 18px 18px;
+  border: 2px solid #C5A478;
+  box-shadow: 0 20px 44px -10px rgba(36, 25, 52, 0.28);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-secondary-card:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.hero-secondary-card img {
+  width: 100%;
+  aspect-ratio: 3 / 3.6;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 68px 68px 12px 12px;
+}
+
+.hero-secondary-caption {
+  text-align: center;
+  padding-top: 7px;
+}
+
+.hero-secondary-caption strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #241934;
+  line-height: 1.15;
+}
+
+.hero-secondary-caption span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6E4B9E;
+  font-weight: 600;
+}
+
+/* Floating Top-Right Champagne Seal Badge */
+.hero-floating-badge {
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid #C5A478;
+  box-shadow: 0 12px 28px rgba(36, 25, 52, 0.14);
+}
+
+.hero-floating-badge i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7E57C2 0%, #C5A478 100%);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.hero-floating-badge div strong {
+  display: block;
+  font-size: 12px;
+  color: #241934;
+  line-height: 1.2;
+}
+
+.hero-floating-badge div span {
+  display: block;
+  font-size: 10px;
+  color: #6E4B9E;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-main-frame .carousel-control-prev,
+.hero-main-frame .carousel-control-next {
+  z-index: 7;
+  width: 42px;
+  height: 42px;
+  top: auto;
+  bottom: 16px;
+  transform: none;
+  border-radius: 50%;
+  background: rgba(255, 253, 249, 0.94);
+  border: 1.5px solid #C5A478;
+  margin-inline: 0;
+  opacity: 0.96;
+  color: #5E3B96;
+  box-shadow: 0 8px 20px rgba(36, 25, 52, 0.18);
+}
+
+.hero-main-frame .carousel-control-prev {
+  left: auto;
+  right: 68px;
+}
+
+.hero-main-frame .carousel-control-next {
+  right: 16px;
+}
+
+.hero-main-frame .carousel-control-prev:hover,
+.hero-main-frame .carousel-control-next:hover {
+  background: #6E4B9E;
+  border-color: #EFE6D5;
+  color: #FFFFFF;
+}
+
+/* ---------- Mobile Asymmetric Hero (< 768px) ---------- */
+.hero-mobile {
+  background: linear-gradient(180deg, #FAF7F2 0%, #EAE2F3 52%, #EFE6D5 100%);
+  color: #241934;
+  position: relative;
+  overflow: hidden;
+  padding: 12px 10px 24px;
+  border-bottom: 1.5px solid rgba(197, 164, 120, 0.4);
+}
+
+.hero-mobile-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.1;
+  overflow: hidden;
+  background: #EFE6D5;
+  border-radius: 72px 18px 18px 18px;
+  border: 2px solid #C5A478;
+  box-shadow: 0 14px 32px rgba(36, 25, 52, 0.16);
+}
+
+.hero-mobile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+}
+
+.hero-mobile-copy {
+  padding: 16px 14px 36px;
+  margin-top: -14px;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  border: 1.5px solid rgba(197, 164, 120, 0.45);
+  box-shadow: 0 12px 28px rgba(36, 25, 52, 0.1);
+}
+
+.hero-mobile-copy .eyebrow {
+  justify-content: center;
+  color: #6E4B9E !important;
+  font-size: 10.5px;
+}
+
+.hero-mobile-copy h2 {
+  font-family: var(--font-head);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #241934;
+  margin: 6px 0 8px;
+}
+
+.hero-mobile-copy em {
+  font-style: italic;
+  color: #6E4B9E;
+}
+
+.hero-mobile-copy p {
+  font-size: 13.5px;
+  color: #4A3D5C;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.hero-mobile .hero-cta {
+  justify-content: center;
+  gap: 10px;
+}
+
+.hero-mobile .btn-ghost {
+  color: #241934 !important;
+  border: 1.5px solid #7E57C2 !important;
+  background: rgba(234, 226, 243, 0.72) !important;
+  text-shadow: none !important;
+  font-weight: 600;
+}
+
+.hero-mobile .btn-ghost:hover {
+  background: #6E4B9E !important;
+  color: #FFFFFF !important;
+}
+
+.hero-mobile .carousel-indicators {
+  margin-bottom: 0.45rem;
+}
+
+.hero-mobile .carousel-indicators [data-bs-target] {
+  width: 22px;
+  height: 4px;
+  border-radius: 3px;
+  background-color: rgba(110, 75, 158, 0.3);
+  border: none;
+}
+
+.hero-mobile .carousel-indicators .active {
+  width: 34px;
+  background-color: #6E4B9E;
+}
+
+.hero-mobile .carousel-control-prev,
+.hero-mobile .carousel-control-next {
+  width: 34px;
+  height: 34px;
+  top: 34%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid #C5A478;
+  margin-inline: 14px;
+  color: #5E3B96;
+}
+
+/* ---------- 2. 3D Coverflow Image Carousel (Center-Focused + Tilted Side Cards) ---------- */
+.coverflow-section {
+  overflow: hidden;
+}
+
+.coverflow-3d-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(410px, 46vw, 500px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  margin-block: 10px 18px;
+  user-select: none;
+}
+
+.coverflow-3d-stage .product-card {
+  position: absolute;
+  width: clamp(235px, 23vw, 295px);
+  margin: 0 !important;
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.65s ease,
+    box-shadow 0.65s ease;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.coverflow-3d-stage .product-card[data-cf-offset="0"] {
+  transform: translate3d(0, 0, 95px) rotateY(0deg) scale(1.05) !important;
+  opacity: 1;
+  z-index: 10;
+  filter: none;
+  border-color: #7E57C2 !important;
+  box-shadow: 0 28px 60px -12px rgba(36, 25, 52, 0.32), 0 0 0 2px #C5A478 !important;
+}
+
+.coverflow-3d-stage .product-card[data-cf-offset="-1"] {
+  transform: translate3d(-82%, 6px, -35px) rotateY(34deg) scale(0.86) !important;
+  opacity: 0.84;
+  z-index: 7;
+  filter: brightness(0.94);
+}
+
+.coverflow-3d-stage .product-card[data-cf-offset="1"] {
+  transform: translate3d(82%, 6px, -35px) rotateY(-34deg) scale(0.86) !important;
+  opacity: 0.84;
+  z-index: 7;
+  filter: brightness(0.94);
+}
+
+.coverflow-3d-stage .product-card[data-cf-offset="-2"] {
+  transform: translate3d(-148%, 16px, -140px) rotateY(46deg) scale(0.72) !important;
+  opacity: 0.52;
+  z-index: 4;
+  filter: brightness(0.88);
+}
+
+.coverflow-3d-stage .product-card[data-cf-offset="2"] {
+  transform: translate3d(148%, 16px, -140px) rotateY(-46deg) scale(0.72) !important;
+  opacity: 0.52;
+  z-index: 4;
+  filter: brightness(0.88);
+}
+
+.coverflow-3d-stage .product-card[data-cf-offset="hidden"] {
+  transform: translate3d(0, 20px, -240px) scale(0.55) !important;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.coverflow-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.coverflow-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid #7E57C2;
+  background: rgba(126, 87, 194, 0.2);
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.coverflow-dot.active {
+  width: 28px;
+  background: linear-gradient(90deg, #7E57C2, #C5A478);
+}
+
+/* ---------- 3. Vertical Portrait Carousel for Outfit Collections ---------- */
+.vertical-portrait-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(20px, 2.6vw, 36px);
+  align-items: stretch;
+}
+
+/* Left Featured Tall Portrait Stage */
+.vp-featured-stage {
+  position: relative;
+  border-radius: 130px 28px 28px 28px;
+  overflow: hidden;
+  background: #FFFDF9;
+  border: 2.5px solid #C5A478;
+  box-shadow: 0 22px 50px -14px rgba(36, 25, 52, 0.22);
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.vp-featured-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.vp-featured-stage:hover img {
+  transform: scale(1.05);
+}
+
+.vp-featured-overlay {
+  position: relative;
+  z-index: 2;
+  margin: 16px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(197, 164, 120, 0.55);
+  box-shadow: 0 12px 30px rgba(36, 25, 52, 0.16);
+}
+
+.vp-featured-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #EAE2F3;
+  color: #5E3B96;
+  border: 1px solid rgba(126, 87, 194, 0.3);
+  margin-bottom: 6px;
+}
+
+.vp-featured-overlay h3 {
+  font-family: var(--font-head);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  color: #241934 !important;
+  margin: 0 0 4px;
+}
+
+.vp-featured-overlay p {
+  font-size: 13.5px;
+  color: #4A3D5C;
+  margin: 0 0 12px;
+}
+
+/* Right Vertical Portrait Carousel Track & Controls */
+.vp-carousel-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vp-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.85);
+  border: 1px solid rgba(197, 164, 120, 0.45);
+}
+
+.vp-controls-bar span {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5E3B96;
+}
+
+.vp-nav-btns {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.vp-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #C5A478;
+  background: #FFFDF9;
+  color: #5E3B96;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.vp-nav-btn:hover {
+  background: #6E4B9E;
+  border-color: #6E4B9E;
+  color: #FFFFFF;
+}
+
+.vp-vertical-viewport {
+  position: relative;
+  max-height: 430px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #C5A478 rgba(239, 230, 213, 0.4);
+  padding: 16px 6px 10px;
+}
+
+.vp-vertical-viewport::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vp-vertical-viewport::-webkit-scrollbar-thumb {
+  background: #C5A478;
+  border-radius: 999px;
+}
+
+.vp-vertical-viewport .silhouette-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px;
+  padding-top: 24px !important;
+}
+
+.vp-vertical-viewport .silhouette-card {
+  scroll-snap-align: start;
+}
+
+.vp-vertical-viewport .silhouette-card.vp-active {
+  border-color: #7E57C2 !important;
+  box-shadow: 0 18px 36px -10px rgba(110, 75, 158, 0.35), 0 0 0 2px #7E57C2 !important;
+}
+
+@media (max-width: 960px) {
+  .hero-split-grid,
+  .vertical-portrait-layout {
+    grid-template-columns: 1fr;
+  }
+  .vp-featured-stage {
+    min-height: 360px;
+  }
+  .vp-vertical-viewport {
+    max-height: 380px;
+  }
+  .vp-vertical-viewport .silhouette-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .coverflow-3d-stage {
+    height: 390px;
+  }
+  .coverflow-3d-stage .product-card {
+    width: clamp(205px, 46vw, 250px);
+  }
+  .coverflow-3d-stage .product-card[data-cf-offset="-1"] {
+    transform: translate3d(-56%, 6px, -45px) rotateY(28deg) scale(0.84) !important;
+  }
+  .coverflow-3d-stage .product-card[data-cf-offset="1"] {
+    transform: translate3d(56%, 6px, -45px) rotateY(-28deg) scale(0.84) !important;
+  }
+  .coverflow-3d-stage .product-card[data-cf-offset="-2"],
+  .coverflow-3d-stage .product-card[data-cf-offset="2"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
